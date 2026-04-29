@@ -1,0 +1,29 @@
+#!/bin/bash
+#	 ___________________________________________________
+#	|######## cores ########|######## fundo ############|
+#	|-----------------------|---------------------------|
+#	|#30 preto				| # 40 preto				|
+#	|#31 vermelho			| # 41 vermelho				|
+#	|#32 verde				| # 42 verde				|
+#	|#33 amarelo			| # 43 amarelo				|
+#	|#34 azul				| # 44 azul					|
+#	|#35 magenta			| # 45 magenta				|
+#	|#36 ciano				| # 46 ciano				|
+#	|#37 branco				| # 47 branco				|
+#	|#90 preto destacado	| # 100 preto destacado		|
+#	|#91 vermelho destacado	| # 101 vermelho destacado	|
+#	|#92 verde destacado	| # 102 verde destacado		|
+#	|#93 amarelo destacado	| # 103 amarelo destacado	|
+#	|#94 azul destacado		| # 104 azul destacado		|
+#	|#95 magenta destacado	| # 105 magenta destacado	|
+#	|#96 ciano destacado	| # 106 ciano destacado		|
+#	|#97 branco destacado	| # 107 branco destacado	|
+#	+_______________________|___________________________+
+
+color(){
+	printf "\033[$1m$2\033[$3m\n"
+}
+color 33 "amarelo"
+#for i in {0..15}; do
+#  echo -e "\033[38;5;${i}m Cor $i \033[0m"
+#done
