@@ -66,29 +66,34 @@ max_bg=47
 min_bgd=100
 max_bgd=107
 
-
+# função p/ incorporar a cor
 color(){
-	printf "\033[$1m$2\033[$3m\n"
+	printf "\033[$1m$2\033[0m\n" # posso acrescentar uma função de aplicar efeitos, futuramente
 }
 
 
+# fazer a magica acontecer :)
 for ((i=$min_fg; i<$max_fg; i++)); do
-	color $i "cor					[$i]"
+	var="f$i"
+	color $i "${!var}"
+
 done
 
 for ((i=$min_fgd; i<$max_fgd; i++)); do
-	color $i "cor destacada				[$i]"
+	var="f$i"
+	color $i "${!var}"
+
 done
 
 for ((i=$min_bg; i<$max_bg; i++)); do
-	color $i "fundo					[$i]"
+	var="b$i"
+	color $i "fundo ${!var}"
+
 done
 
 for ((i=$min_bgd; i<$max_bgd; i++)); do
-	color $i "fundo destacado				[$i]"
+	var="b$i"
+	color $i "fundo ${!var}"
 done
+# fim
 
-
-#for i in {0..15}; do
-#  echo -e "\033[38;5;${i}m Cor $i \033[0m"
-#done
